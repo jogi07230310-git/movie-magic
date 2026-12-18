@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Magic | Book your movie tickets</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">🎬 MOVIE <span>MAGIC</span></a>
+  <nav><a href="#movies">Movies</a><a href="#booking">Book Tickets</a><a href="#account">Account</a></nav>
+  <span class="welcome">{% if user %}Hi, {{ user }}{% else %}Your cinema, your magic{% endif %}</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">SMART MOVIE TICKET BOOKING</p>
+      <h1>Big screen.<br><em>Big moments.</em></h1>
+      <p>Discover Telugu blockbusters and global hits. Pick your seats and make it a movie night.</p>
+      <a class="primary" href="#movies">Explore movies</a>
+    </div>
+    <div class="hero-feature"><span>FEATURED TELUGU MOVIE</span><h2>Pushpa 2:<br>The Rule</h2><p>Action · Drama · Telugu</p></div>
+  </section>
+  <section id="movies" class="section">
+    <div class="section-head"><div><p class="eyebrow">NOW SHOWING & UPCOMING</p><h2>Find your movie</h2></div>
+      <div class="filters"><input id="search" placeholder="Search movies...">
+        <select id="language"><option value="">All languages</option><option>Telugu</option><option>English</option></select></div>
+    </div>
+    <div id="movieGrid" class="movie-grid">
+      {% for movie in movies %}
+      <article class="movie-card" data-id="{{ movie.id }}" data-title="{{ movie.title }}">
+        <div class="poster"><div class="poster-placeholder">{{ movie.title }}</div><span class="tag">{{ movie.status }}</span></div>
+        <div class="movie-info"><h3>{{ movie.title }}</h3><p>{{ movie.language }} · {{ movie.genre }}</p>
+          <button class="book-btn" onclick="chooseMovie('{{ movie.id }}')">Book tickets</button></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="booking" class="section booking-section">
+    <div><p class="eyebrow">SIMPLE & QUICK</p><h2>Book your seats</h2><p class="muted">Demo price: ₹180 per seat. Connect a verified payment gateway before accepting real payments.</p></div>
+    <form id="bookingForm" class="booking-form">
+      <label>Movie<select id="movieSelect" required><option value="">Choose a movie</option>{% for m in movies if m.status != 'Upcoming' %}<option value="{{m.id}}">{{m.title}}</option>{% endfor %}</select></label>
+      <label>City<select id="city" required><option>Tirupati</option><option>Hyderabad</option><option>Vijayawada</option><option>Visakhapatnam</option><option>Chennai</option><option>Bengaluru</option></select></label>
+      <label>Theatre<input id="theatre" required placeholder="Enter theatre name"></label>
+      <div class="two"><label>Date<input id="date" type="date" required></label><label>Show time<select id="time"><option>10:00 AM</option><option>1:30 PM</option><option>6:30 PM</option><option>9:30 PM</option></select></label></div>
+      <label>Seats (comma separated)<input id="seats" required placeholder="A1,A2"></label>
+      <button class="primary" type="submit">Create demo booking</button>
+      <p id="bookingMessage" class="message"></p>
+    </form>
+  </section>
+  <section id="account" class="section account-section">
+    <div><p class="eyebrow">MOVIE MAGIC ACCOUNT</p><h2>Login or create account</h2><p class="muted">Create an account to save and view your demo bookings.</p></div>
+    <div class="account-box"><div class="two"><label>Name (register)<input id="name" placeholder="Your name"></label><label>Email<input id="email" type="email" placeholder="you@example.com"></label></div>
+      <label>Password (minimum 8 characters)<input id="password" type="password" placeholder="Password"></label>
+      <div class="two"><button class="primary" onclick="registerUser()">Create account</button><button class="secondary" onclick="loginUser()">Login</button></div>
+      <p id="accountMessage" class="message"></p>
+      <button class="text-button" onclick="loadBookings()">View my bookings</button><div id="myBookings"></div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Movie Magic · A student cloud-computing project</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
